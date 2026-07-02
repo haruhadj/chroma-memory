@@ -1,5 +1,0 @@
-{
-  "name": "Chroma Memory",
-  "description": "A perceptual color memory game based on CIEDE2000 scoring.",
-  "requestFramePermissions": []
-}

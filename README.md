@@ -1,20 +1,43 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Chroma Memory
 
-# Run and deploy your AI Studio app
+A perceptual color memory game. You're shown a target color, then asked to
+recreate it from memory using hue/saturation/brightness sliders. Your guess is
+scored against the target using CIEDE2000 — a color-difference formula tuned
+to match human visual perception, not raw RGB distance.
 
-This contains everything you need to run your app locally.
+Play solo, or start a multiplayer lobby and compete with friends in real time
+over WebSockets.
 
-View your app in AI Studio: https://ai.studio/apps/e0cd95e0-81ac-4817-bc31-c615978c3a12
+## Features
 
-## Run Locally
+- Single-player rounds with a memorize/guess/result flow
+- Real-time multiplayer lobbies (Socket.IO)
+- CIEDE2000-based perceptual color scoring
+- Color-blind friendly patterns/descriptions as an accessibility aid
+- Sound feedback and score-reveal animations
 
-**Prerequisites:**  Node.js
+## Run locally
 
+**Prerequisites:** Node.js
 
 1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+   ```
+   npm install
+   ```
+2. Start the multiplayer WebSocket server:
+   ```
+   npm run dev:ws
+   ```
+3. In a separate terminal, start the app:
+   ```
+   npm run dev
+   ```
+4. Open http://localhost:3000
+
+## Scripts
+
+- `npm run dev` — start the Vite dev server
+- `npm run dev:ws` — start the multiplayer WebSocket server
+- `npm run build` — production build
+- `npm run preview` — preview a production build
+- `npm run lint` — type-check with `tsc`

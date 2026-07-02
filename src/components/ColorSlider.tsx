@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { playSliderChange } from "../utils/soundUtils";
 
 interface ColorSliderProps {
   label: string;
@@ -19,13 +20,18 @@ export default function ColorSlider({
   gradient,
   unit = ""
 }: ColorSliderProps) {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    playSliderChange();
+    onChange(Number(e.target.value));
+  };
+
   return (
-    <div className="flex flex-col gap-2 w-full">
+    <div className="flex flex-col gap-2 w-full" role="group" aria-label={`${label} slider`}>
       <div className="flex justify-between items-center">
-        <span className="text-xs font-mono uppercase tracking-widest text-zinc-500">
+        <span id={`${label}-label`} className="text-xs font-mono uppercase tracking-widest text-zinc-500">
           {label}
         </span>
-        <span className="text-sm font-mono font-medium text-zinc-200">
+        <span className="text-sm font-mono font-medium text-zinc-200" aria-live="polite" aria-atomic="true">
           {value}{unit}
         </span>
       </div>
@@ -34,6 +40,7 @@ export default function ColorSlider({
         <div
           className="absolute inset-0 h-2 my-auto rounded-full border border-zinc-800"
           style={{ background: gradient }}
+          aria-hidden="true"
         />
         
         {/* Input Range */}
@@ -42,8 +49,13 @@ export default function ColorSlider({
           min={min}
           max={max}
           value={value}
-          onChange={(e) => onChange(Number(e.target.value))}
-          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+          onChange={handleChange}
+          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10 focus:outline-none"
+          aria-labelledby={`${label}-label`}
+          aria-valuemin={min}
+          aria-valuemax={max}
+          aria-valuenow={value}
+          role="slider"
         />
 
         {/* Custom Thumb */}
@@ -53,8 +65,14 @@ export default function ColorSlider({
             left: `${((value - min) / (max - min)) * 100}%`,
             transform: "translateX(-50%)"
           }}
-          animate={{ left: `${((value - min) / (max - min)) * 100}%` }}
-          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          animate={{ 
+            left: `${((value - min) / (max - min)) * 100}%`,
+            scale: [1, 1.1, 1]
+          }}
+          transition={{ 
+            left: { type: "spring", stiffness: 300, damping: 30 },
+            scale: { duration: 0.2 }
+          }}
         >
           <div className="w-px h-3 bg-zinc-300 mx-auto mt-1.5" />
         </motion.div>
